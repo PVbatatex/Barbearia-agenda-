@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Júnior Barbearia</title>
+<link rel="icon" href="/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--bg2:#0d0d0d;--line:#2a2a2a;--fg:#fff;--mute:#9a9a9a;--bad:#ff6b6b;--ok:#6fd08c;--warn:#f2c14e;--font:'Jost','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:300;line-height:1.4;
+  padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.wrap{max-width:980px;margin:0 auto}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+input,select{background:var(--bg2);border:1px solid var(--line);padding:11px;border-radius:0;width:100%;font-size:1rem}
+select{appearance:none}
+label{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn{background:#fff;color:#000;border:0;padding:11px 16px;cursor:pointer;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;min-height:44px}
+.btn.ghost{background:none;color:#fff;border:1px solid #fff}
+.btn.sm{padding:7px 10px;min-height:36px;font-size:.74rem}
+.btn.danger{background:none;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.4}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.top img{height:54px;width:auto}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:12px 0}
+.tab{background:none;border:1px solid var(--line);padding:10px 14px;cursor:pointer;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;min-height:44px}
+.tab[aria-selected=true]{background:#fff;color:#000}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 14px}
+.seg{display:flex}.seg .tab{padding:8px 12px;min-height:38px}
+.nav{display:flex;gap:6px;align-items:center}
+.title{font-size:1.15rem;font-weight:400;text-transform:capitalize}
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
+.row .t{font-weight:500;font-size:1.05rem}
+.row .who b{font-weight:500}.row .who small{display:block;color:var(--mute)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.row.free .who{color:var(--mute)}
+.row.blocked{background:repeating-linear-gradient(135deg,#0d0d0d 0 8px,#000 8px 16px)}
+.pill{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid;margin-left:6px;vertical-align:middle}
+.pill.pendente{color:var(--warn)}.pill.confirmado{color:var(--ok)}.pill.cancelado{color:var(--bad)}.pill.concluido{color:var(--mute)}
+.daybox{border:1px solid var(--line);margin-bottom:12px}
+.daybox h3{font-weight:400;padding:10px;border-bottom:1px solid var(--line);text-transform:capitalize;display:flex;justify-content:space-between;cursor:pointer}
+.daybox .row{grid-template-columns:56px 1fr auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center;padding:4px 0}
+.cell{min-height:64px;border:1px solid var(--line);background:none;padding:6px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.cell b{font-weight:400}.cell small{color:var(--mute);font-size:.72rem}
+.cell.today{border-color:#fff}.cell.off{opacity:.3}.cell.mut{opacity:.4}
+.cell .n{color:#000;background:#fff;font-size:.72rem;padding:0 6px;align-self:flex-start;font-weight:500}
+.card{border:1px solid var(--line);padding:14px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svcrow{display:grid;grid-template-columns:1fr 92px auto;gap:8px;align-items:center;margin-bottom:8px}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:1rem;color:var(--fg);letter-spacing:0;text-transform:none;margin:0}
+.chk input{width:22px;height:22px}
+.msg{margin-top:10px;min-height:1.3em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+th{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.scroll{overflow-x:auto}
+.login{max-width:360px;margin:12vh auto 0;text-align:center}
+.login img{width:230px;max-width:70%}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:.92rem;margin:4px 0 10px}.stats b{color:#fff;font-weight:500}
+@media(max-width:520px){.row{grid-template-columns:52px 1fr}.row .acts{grid-column:1/-1;justify-content:flex-start}.cell{min-height:54px;padding:4px}.svcrow{grid-template-columns:1fr 80px}.svcrow .chk{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="login" id="login" hidden>
+  <img src="/logo.jpg" alt="Júnior Barbearia">
+  <form id="lf">
+    <label for="pw">Senha do painel</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="msg bad" id="lerr" role="alert"></p>
+    <button class="btn" style="width:100%;margin-top:10px">Entrar</button>
+  </form>
+</section>
+
+<section id="app" hidden>
+  <div class="top"><img src="/logo.jpg" alt="Júnior Barbearia"><button class="btn ghost sm" id="logout">Sair</button></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-t="agenda">Agenda</button>
+    <button class="tab" role="tab" data-t="clientes">Clientes</button>
+    <button class="tab" role="tab" data-t="servicos">Serviços e preços</button>
+    <button class="tab" role="tab" data-t="config">Funcionamento</button>
+  </div>
+  <div id="main"></div>
+</section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const BRL = (n) => 'R$ ' + Number(n).toLocaleString('pt-BR');
+const DOWF = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const DOWS = ['dom','seg','ter','qua','qui','sex','sáb'];
+const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const st = { tab: 'agenda', view: 'dia', date: null, today: null, cfg: null, services: [] };
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } e.append(...kids.filter((k) => k != null)); return e; };
+const D = (iso) => new Date(iso + 'T12:00:00Z');
+const iso = (d) => d.toISOString().slice(0, 10);
+const addDays = (s, n) => iso(new Date(D(s).getTime() + n * 86400000));
+const dm = (s) => s.slice(8) + '/' + s.slice(5, 7);
+const mondayOf = (s) => addDays(s, -((D(s).getUTCDay() + 6) % 7));
+const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const phoneFmt = (p) => p.length >= 10 ? `(${p.slice(0,2)}) ${p.slice(2, p.length - 4)}-${p.slice(-4)}` : p;
+
+async function api(path, method = 'GET', body) {
+  const r = await fetch(path, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && !path.endsWith('/login')) { showLogin(); throw new Error('Sessão expirada.'); }
+  if (!r.ok) throw new Error(j.error || 'Erro.');
+  return j;
+}
+function showLogin() { $('app').hidden = true; $('login').hidden = false; }
+$('lf').onsubmit = async (e) => {
+  e.preventDefault(); $('lerr').textContent = '';
+  try { await api('/api/admin/login', 'POST', { password: $('pw').value }); $('pw').value = ''; await start(); }
+  catch (err) { $('lerr').textContent = err.message; }
+};
+$('logout').onclick = async () => { await api('/api/admin/logout', 'POST', {}).catch(() => {}); location.reload(); };
+$('tabs').onclick = (e) => { const b = e.target.closest('.tab'); if (b) { st.tab = b.dataset.t; render(); } };
+
+async function start() {
+  const me = await api('/api/admin/me');
+  st.today = me.today; st.date = st.date || me.today;
+  st.cfg = await api('/api/admin/settings'); st.services = await api('/api/admin/services');
+  $('login').hidden = true; $('app').hidden = false; render();
+}
+function render() {
+  document.querySelectorAll('.tab[data-t]').forEach((b) => b.setAttribute('aria-selected', b.dataset.t === st.tab));
+  const main = $('main'); main.replaceChildren();
+  ({ agenda: viewAgenda, clientes: viewClients, servicos: viewServices, config: viewConfig })[st.tab](main);
+}
+
+// ---------- Agenda ----------
+function range() {
+  if (st.view === 'dia') return [st.date, st.date];
+  if (st.view === 'semana') { const m = mondayOf(st.date); return [m, addDays(m, 6)]; }
+  const d = D(st.date), first = iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1, 12)));
+  const last = iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0, 12)));
+  return [first, last];
+}
+function periodTitle() {
+  const d = D(st.date);
+  if (st.view === 'dia') return `${DOWF[d.getUTCDay()]}, ${dm(st.date)}`;
+  if (st.view === 'semana') { const [a, b] = range(); return `${dm(a)} a ${dm(b)}`; }
+  return `${MES[d.getUTCMonth()]} de ${d.getUTCFullYear()}`;
+}
+function step(n) {
+  if (st.view === 'dia') st.date = addDays(st.date, n);
+  else if (st.view === 'semana') st.date = addDays(st.date, 7 * n);
+  else { const d = D(st.date); st.date = iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1, 12))); }
+  render();
+}
+async function viewAgenda(root) {
+  const bar = el('div', { class: 'bar' },
+    el('div', { class: 'seg' }, ...['dia', 'semana', 'mes'].map((v) => el('button', { class: 'tab', 'aria-selected': st.view === v, onclick: () => { st.view = v; render(); } }, v === 'mes' ? 'Mês' : v[0].toUpperCase() + v.slice(1)))),
+    el('div', { class: 'nav' },
+      el('button', { class: 'btn ghost sm', 'aria-label': 'Anterior', onclick: () => step(-1) }, '‹'),
+      el('span', { class: 'title' }, periodTitle()),
+      el('button', { class: 'btn ghost sm', 'aria-label': 'Próximo', onclick: () => step(1) }, '›'),
+      el('button', { class: 'btn ghost sm', onclick: () => { st.date = st.today; render(); } }, 'Hoje')));
+  const body = el('div', {}, 'Carregando…');
+  root.append(bar, body);
+  const [from, to] = range();
+  let data; try { data = await api(`/api/admin/bookings?from=${from}&to=${to}`); } catch (e) { body.textContent = e.message; return; }
+  body.replaceChildren();
+  const active = data.bookings.filter((b) => b.status !== 'cancelado');
+  const total = active.reduce((s, b) => s + b.price, 0);
+  body.append(el('div', { class: 'stats' }, el('span', {}, 'Agendamentos: ', el('b', {}, String(active.length))), el('span', {}, 'Previsto: ', el('b', {}, BRL(total)))));
+  if (st.view === 'dia') dayList(body, st.date, data, true);
+  else if (st.view === 'semana') for (let i = 0; i < 7; i++) { const d = addDays(from, i); const box = el('div', { class: 'daybox' }); box.append(el('h3', { onclick: () => { st.date = d; st.view = 'dia'; render(); } }, el('span', {}, `${DOWF[D(d).getUTCDay()]}, ${dm(d)}`), el('span', { style: 'color:var(--mute)' }, 'abrir ›'))); dayList(box, d, data, false); body.append(box); }
+  else monthGrid(body, data);
+}
+function slotTimes() { const out = []; for (let m = toMin(st.cfg.open); m + st.cfg.slot <= toMin(st.cfg.close); m += st.cfg.slot) out.push(hhmm(m)); return out; }
+function dayList(root, date, data, full) {
+  const open = st.cfg.open_days.includes(D(date).getUTCDay());
+  const bks = data.bookings.filter((b) => b.date === date), blks = data.blocks.filter((b) => b.date === date);
+  const dayBlock = blks.find((b) => b.time === null);
+  if (full) root.append(el('div', { class: 'bar' }, dayBlock
+    ? el('button', { class: 'btn ghost sm', onclick: () => unblock(dayBlock.id) }, 'Reabrir o dia')
+    : el('button', { class: 'btn danger sm', onclick: () => block(date, null) }, 'Bloquear o dia todo')));
+  if (!open) root.append(el('p', { style: 'color:var(--mute);padding:12px' }, 'Dia sem atendimento (veja a aba Funcionamento).'));
+  if (dayBlock && !full) root.append(el('p', { style: 'color:var(--bad);padding:12px' }, 'Dia bloqueado.'));
+  const times = new Set(slotTimes()); bks.forEach((b) => times.add(b.time));
+  const sorted = [...times].sort();
+  if (!full) { // semana: mostra só o que tem agendamento
+    const list = bks.filter((b) => b.status !== 'cancelado'); if (!list.length && open && !dayBlock) root.append(el('p', { style: 'color:var(--mute);padding:12px' }, 'Sem agendamentos.'));
+    list.forEach((b) => root.append(bookingRow(b)));
+    return;
+  }
+  if (!open && !bks.length) return;
+  for (const t of sorted) {
+    const bs = bks.filter((b) => b.time === t && b.status !== 'cancelado');
+    if (bs.length) bs.forEach((b) => root.append(bookingRow(b)));
+    else {
+      const blk = blks.find((b) => b.time === t);
+      const r = el('div', { class: 'row ' + (blk || dayBlock ? 'blocked' : 'free') }, el('span', { class: 't' }, t),
+        el('span', { class: 'who' }, blk || dayBlock ? 'Bloqueado' : 'Livre'),
+        el('div', { class: 'acts' }, blk ? el('button', { class: 'btn ghost sm', onclick: () => unblock(blk.id) }, 'Liberar')
+          : dayBlock ? null : [el('button', { class: 'btn ghost sm', onclick: () => manual(date, t) }, 'Agendar'), el('button', { class: 'btn danger sm', onclick: () => block(date, t) }, 'Bloquear')]
+            .map((x) => x)));
+      // acts com array: anexa individualmente
+      const acts = r.querySelector('.acts'); if (!blk && !dayBlock) { acts.replaceChildren(...[el('button', { class: 'btn ghost sm', onclick: () => manual(date, t) }, 'Agendar'), el('button', { class: 'btn danger sm', onclick: () => block(date, t) }, 'Bloquear')]); }
+      root.append(r);
+    }
+  }
+}
+function bookingRow(b) {
+  const who = el('span', { class: 'who' }, el('b', {}, b.name), el('span', { class: 'pill ' + b.status }, b.status), el('small', {}, `${b.service_name} · ${BRL(b.price)} · `, el('a', { href: 'tel:' + b.phone, style: 'color:#fff' }, phoneFmt(b.phone))));
+  const acts = el('div', { class: 'acts' });
+  if (b.status === 'pendente') acts.append(el('button', { class: 'btn sm', onclick: () => setStatus(b.id, 'confirmado') }, 'Confirmar'));
+  if (b.status === 'confirmado') acts.append(el('button', { class: 'btn ghost sm', onclick: () => setStatus(b.id, 'concluido') }, 'Concluído'));
+  acts.append(el('button', { class: 'btn danger sm', onclick: () => ask(`Cancelar o horário de ${b.name} (${b.time})?`, () => setStatus(b.id, 'cancelado')) }, 'Cancelar'));
+  const w = (st.view === 'dia') ? '' : '';
+  return el('div', { class: 'row' }, el('span', { class: 't' }, b.time), who, acts);
+}
+function monthGrid(root, data) {
+  const [first, last] = range(); const lead = (D(first).getUTCDay() + 6) % 7;
+  const grid = el('div', { class: 'cal' }, ...['seg','ter','qua','qui','sex','sáb','dom'].map((x) => el('div', { class: 'h' }, x)));
+  for (let i = 0; i < lead; i++) grid.append(el('div'));
+  for (let d = first; d <= last; d = addDays(d, 1)) {
+    const n = data.bookings.filter((b) => b.date === d && b.status !== 'cancelado').length;
+    const off = !st.cfg.open_days.includes(D(d).getUTCDay());
+    const c = el('button', { class: 'cell' + (d === st.today ? ' today' : '') + (off ? ' off' : ''), onclick: () => { st.date = d; st.view = 'dia'; render(); }, 'aria-label': `${dm(d)}: ${n} agendamentos` }, el('b', {}, String(+d.slice(8))), n ? el('span', { class: 'n' }, String(n)) : el('small', {}, off ? 'fechado' : ''));
+    grid.append(c);
+  }
+  root.append(grid);
+}
+async function setStatus(id, status) { try { await api('/api/admin/bookings/' + id, 'PATCH', { status }); render(); } catch (e) { toast(e.message); } }
+async function block(date, time) { try { await api('/api/admin/blocks', 'POST', { date, time }); render(); } catch (e) { toast(e.message); } }
+async function unblock(id) { try { await api('/api/admin/blocks/' + id, 'DELETE'); render(); } catch (e) { toast(e.message); } }
+
+// diálogo simples (sem alert/confirm)
+function dialog(content) {
+  const back = el('div', { style: 'position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9' });
+  const box = el('div', { class: 'card', style: 'background:#000;max-width:420px;width:100%;margin:0' }, content);
+  back.append(box); back.onclick = (e) => { if (e.target === back) back.remove(); }; document.body.append(back); return back;
+}
+function toast(msg) { const d = dialog(el('div', {}, el('p', {}, msg), el('button', { class: 'btn', style: 'margin-top:12px;width:100%', onclick: () => d.remove() }, 'OK'))); }
+function ask(text, yes) { const d = dialog(el('div', {}, el('p', {}, text), el('div', { class: 'grid2', style: 'margin-top:14px' }, el('button', { class: 'btn ghost', onclick: () => d.remove() }, 'Voltar'), el('button', { class: 'btn', onclick: () => { d.remove(); yes(); } }, 'Sim')))); }
+function manual(date, time) {
+  const sel = el('select', { id: 'ms' }, ...st.services.filter((s) => s.active).map((s) => el('option', { value: s.id }, `${s.name} — ${BRL(s.price)}`)));
+  const nm = el('input', { id: 'mn', placeholder: 'Nome do cliente', maxlength: 60 }), ph = el('input', { id: 'mp', placeholder: 'Telefone (opcional)', inputmode: 'tel' });
+  const err = el('p', { class: 'msg bad' });
+  const d = dialog(el('div', {}, el('h3', { style: 'font-weight:400' }, `Agendar ${time} · ${dm(date)}`), el('label', { for: 'ms' }, 'Serviço'), sel, el('label', { for: 'mn' }, 'Nome'), nm, el('label', { for: 'mp' }, 'Telefone'), ph, err,
+    el('div', { class: 'grid2', style: 'margin-top:12px' }, el('button', { class: 'btn ghost', onclick: () => d.remove() }, 'Voltar'),
+      el('button', { class: 'btn', onclick: async () => { try { await api('/api/admin/bookings', 'POST', { service_id: sel.value, date, time, name: nm.value, phone: ph.value }); d.remove(); render(); } catch (e) { err.textContent = e.message; } } }, 'Salvar'))));
+}
+
+// ---------- Clientes ----------
+async function viewClients(root) {
+  root.append(el('p', {}, 'Carregando…'));
+  const rows = await api('/api/admin/clients'); root.replaceChildren();
+  if (!rows.length) return void root.append(el('p', { style: 'color:var(--mute);padding:14px 0' }, 'Ainda não há clientes.'));
+  const t = el('table', {}, el('thead', {}, el('tr', {}, ...['Nome', 'Telefone', 'Visitas', 'Último'].map((h) => el('th', {}, h)))),
+    el('tbody', {}, ...rows.map((c) => el('tr', {}, el('td', {}, c.name), el('td', {}, el('a', { href: 'tel:' + c.phone, style: 'color:#fff' }, phoneFmt(c.phone))), el('td', {}, `${c.feitos}/${c.total}`), el('td', {}, dm(c.ultimo) + '/' + c.ultimo.slice(2, 4))))));
+  root.append(el('p', { style: 'color:var(--mute);margin:12px 0' }, `${rows.length} cliente(s). "Visitas" = confirmados ou concluídos / total de agendamentos.`), el('div', { class: 'scroll' }, t));
+}
+
+// ---------- Serviços ----------
+function viewServices(root) {
+  const list = st.services.map((s) => ({ ...s })); const wrap = el('div', { class: 'card' }); const msg = el('p', { class: 'msg' });
+  const draw = () => {
+    wrap.replaceChildren(...list.map((s, i) => el('div', { class: 'svcrow' },
+      el('input', { value: s.name, 'aria-label': 'Nome do serviço', oninput: (e) => { s.name = e.target.value; } }),
+      el('input', { value: s.price, type: 'number', min: 0, inputmode: 'numeric', 'aria-label': 'Preço em reais', oninput: (e) => { s.price = e.target.value; } }),
+      el('label', { class: 'chk' }, el('input', { type: 'checkbox', checked: !!s.active, onchange: (e) => { s.active = e.target.checked ? 1 : 0; } }), 'Ativo')))); };
+  draw();
+  root.append(el('p', { style: 'color:var(--mute)' }, 'Altere nomes e preços. Desmarque "Ativo" para esconder um serviço do site. Agendamentos já feitos mantêm o preço da época.'), wrap,
+    el('div', { class: 'grid2' }, el('button', { class: 'btn ghost', onclick: () => { list.push({ id: null, name: '', price: 0, active: 1 }); draw(); } }, '+ Novo serviço'),
+      el('button', { class: 'btn', onclick: async () => { try { await api('/api/admin/services', 'PUT', { services: list }); st.services = await api('/api/admin/services'); msg.className = 'msg ok'; msg.textContent = 'Salvo. Já está valendo no site.'; viewServices.reset = true; } catch (e) { msg.className = 'msg bad'; msg.textContent = e.message; } } }, 'Salvar')), msg);
+}
+
+// ---------- Funcionamento ----------
+function viewConfig(root) {
+  const c = { ...st.cfg, open_days: [...st.cfg.open_days] }; const msg = el('p', { class: 'msg' });
+  const days = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px' }, ...[1, 2, 3, 4, 5, 6, 0].map((d) =>
+    el('label', { class: 'chk' }, el('input', { type: 'checkbox', checked: c.open_days.includes(d), onchange: (e) => { c.open_days = e.target.checked ? [...new Set([...c.open_days, d])] : c.open_days.filter((x) => x !== d); } }), DOWF[d].replace('-feira', ''))));
+  const mk = (id, label, val, type, cb, attrs = {}) => el('div', {}, el('label', { for: id }, label), el('input', { id, value: val, type, oninput: (e) => cb(e.target.value), ...attrs }));
+  root.append(el('div', { class: 'card' }, el('label', {}, 'Dias de atendimento'), days,
+    el('div', { class: 'grid2' }, mk('co', 'Abre', c.open, 'time', (v) => { c.open = v; }), mk('cc', 'Fecha', c.close, 'time', (v) => { c.close = v; })),
+    el('div', { class: 'grid2' }, mk('cs', 'Minutos por horário', c.slot, 'number', (v) => { c.slot = v; }, { min: 15, max: 240, inputmode: 'numeric' }), mk('ca', 'Agenda aberta (dias)', c.days_ahead, 'number', (v) => { c.days_ahead = v; }, { min: 1, max: 120, inputmode: 'numeric' }))),
+    el('button', { class: 'btn', style: 'width:100%', onclick: async () => { try { await api('/api/admin/settings', 'PUT', c); st.cfg = await api('/api/admin/settings'); msg.className = 'msg ok'; msg.textContent = 'Salvo. Já está valendo no site.'; } catch (e) { msg.className = 'msg bad'; msg.textContent = e.message; } } }, 'Salvar'), msg,
+    el('p', { style: 'color:var(--mute);margin-top:14px' }, 'Para fechar só um horário ou um dia específico (feriado, folga), use os botões Bloquear na aba Agenda.'));
+}
+
+(async () => { try { await start(); } catch { showLogin(); } })();
+</script>
+</body>
+</html>
